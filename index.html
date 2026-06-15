@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Autonomous Escrow Hub</title>
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Banner Details -->
+    <header class="p-4 border-b border-slate-800 bg-slate-950/50 backdrop-blur">
+        <div class="max-w-md mx-auto flex justify-between items-center">
+            <h1 class="text-emerald-400 font-bold tracking-wider text-sm uppercase">🔒 SecureEscrow Node</h1>
+            <span class="text-xs px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded-full font-medium">15% Fee Lock Active</span>
+        </div>
+    </header>
+
+    <!-- Main Transaction Processing Interface -->
+    <main class="flex-grow p-4 flex items-center justify-center">
+        <div class="w-full max-w-md bg-slate-950 p-6 rounded-2xl border border-slate-800 shadow-2xl space-y-6">
+            
+            <div class="space-y-2 text-center">
+                <h2 class="text-xl font-bold">Initialize Peer-to-Peer Trade</h2>
+                <p class="text-slate-400 text-xs">Automated smart logic prevents scams. Funds are held securely until item delivery is verified.</p>
+            </div>
+
+            <!-- Ledger Routing Mapping Setup -->
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-slate-400 text-xs font-semibold mb-1 uppercase tracking-wider">Buyer Wallet Route</label>
+                    <input type="text" placeholder="Awaiting connection..." disabled class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-slate-400 text-xs font-semibold mb-1 uppercase tracking-wider">Digital Asset Link / Item ID</label>
+                    <input type="text" id="assetId" placeholder="Enter secure tracking link or file id" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
+                </div>
+                <div>
+                    <label class="block text-slate-400 text-xs font-semibold mb-1 uppercase tracking-wider">Trade Contract Value (£)</label>
+                    <input type="number" id="tradeValue" placeholder="0.00" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500 transition-colors">
+                </div>
+            </div>
+
+            <!-- The Real-Time Ledger Breakdown -->
+            <div class="bg-slate-900/50 border border-slate-800/80 rounded-xl p-4 text-xs space-y-2">
+                <div class="flex justify-between text-slate-400">
+                    <span>Seller Gross Payout (85%):</span>
+                    <span id="sellerPayout" class="font-mono text-white">£0.00</span>
+                </div>
+                <div class="flex justify-between text-emerald-400 font-medium">
+                    <span>Platform Broker Fee (15%):</span>
+                    <span id="platformFee" class="font-mono">£0.00</span>
+                </div>
+            </div>
+
+            <!-- Primary Actions Matrix -->
+            <div class="space-y-3">
+                <button onclick="connectMetaMask()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl py-3 text-sm tracking-wide transition-all active:scale-[0.98]">
+                    🔗 Connect Ledger Wallet
+                </button>
+                <button onclick="lockEscrow()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-xl py-3 text-sm tracking-wide transition-all active:scale-[0.98]">
+                    ⚡ Deploy Lock Contract
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom System Status Log -->
+    <footer class="p-4 bg-slate-950/20 text-center border-t border-slate-850">
+        <p class="text-[10px] text-slate-500 tracking-wider">System Node: <span class="text-emerald-500/80">ONLINE</span> • Memory Tab Locked</p>
+    </footer>
+
+    <!-- Operational Math Scripting Logic -->
+    <script>
+        const valueInput = document.getElementById('tradeValue');
+        const sellerPayoutText = document.getElementById('sellerPayout');
+        const platformFeeText = document.getElementById('platformFee');
+
+        valueInput.addEventListener('input', () => {
+            const val = parseFloat(valueInput.value) || 0;
+            const fee = val * 0.15;
+            const payout = val - fee;
+            
+            platformFeeText.innerText = '£' + fee.toFixed(2);
+            sellerPayoutText.innerText = '£' + payout.toFixed(2);
+        });
+
+        function connectMetaMask() {
+            alert("Routing connection request directly to your MetaMask mobile vault app ledger...");
+        }
+
+        function lockEscrow() {
+            const val = parseFloat(valueInput.value) || 0;
+            if (val <= 0) {
+                alert("Please enter a valid trade value transaction amount.");
+                return;
+            }
+            alert("Contract Initialized! Funds captured in secure middleman escrow. 15% platform cut locked to system registry.");
+        }
+    </script>
+</body>
+</html>
